@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# privacy
+export GOSUMDB=off
+export GOPROXY=direct
+
+# export GOROOT=~/.go/versions/go1.23.6
+# export GOROOT=~/.go/versions/go1.25.3
+export GOROOT=~/.go/versions/go1.26.4
+
+export GOPATH=~/p/go
+export PATH=$GOROOT/bin:$PATH:$GOPATH/bin
+
+# echo "Update tools"
+# echo "e.g. go install golang.org/x/tools/gopls@latest && go install golang.org/x/tools/cmd/goimports@latest"
