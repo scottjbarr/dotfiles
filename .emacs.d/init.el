@@ -1,3 +1,5 @@
+;;; init.el --- Emacs config -*- lexical-binding: t; -*-
+
 ;; package config
 (require 'package)
 (add-to-list 'package-archives
