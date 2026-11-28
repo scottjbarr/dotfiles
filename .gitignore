@@ -5,3 +5,8 @@
 .emacs.d/projectile*
 #*
 *#
+.emacs.d/elpa/
+.emacs.d/eln-cache/
+.emacs.d/transient/
+.emacs.d/.lsp-session-v1
+.emacs.d/.dap-breakpoints
