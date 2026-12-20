@@ -1,0 +1,38 @@
+# Ghostty config. Matches Terminal.app's "Clear Dark" profile (measured against a side-by-side screenshot 2026-12-11).
+# Background: Terminal stores #191d27 but displays #212734, which is the built-in theme's own value, so no override.
+theme = Clear Dark
+background-opacity = 0.95
+background-blur = 20
+
+font-family = Hack
+font-size = 12
+# Terminal.app line pitch is ~19% taller than Ghostty's default for Hack 12 (15.0 vs 12.6 px).
+adjust-cell-height = 19%
+# Terminal.app renders glyphs heavier (macOS-style smoothing); thicken to match.
+font-thicken = true
+
+# Scrollback: 16 MB per tab/split, plus a 10k-line cap (whichever is reached first).
+scrollback-limit-bytes = 16777216
+scrollback-limit-lines = 10000
+
+# Restore windows, tabs, splits and working directories on relaunch (not running programs).
+window-save-state = always
+
+# New windows open at 100 columns x 25 rows (both must be set). Restored windows keep their saved size.
+window-width = 100
+window-height = 25
+
+# Terminal.app-style select + middle-click paste. macOS has no selection clipboard, so this
+# uses the system clipboard: selecting text replaces whatever was copied with Cmd+C.
+copy-on-select = clipboard
+middle-click-action = clipboard-paste
+
+# Measure character widths the way prompt_toolkit (Hermes CLI) does. With the default `unicode`,
+# an emoji + VS16 (e.g. the status bar's compression count) is 2 cells in Ghostty but 1 to
+# prompt_toolkit, so the cursor lands one column right and the first typed character is overwritten.
+# Programs that enable mode 2027 still get unicode widths. Applies to new tabs/windows only.
+grapheme-width-method = legacy
+
+# On SSH, install Ghostty's terminfo on the remote host if it's missing (otherwise `clear`/Ctrl-L
+# fail with "'xterm-ghostty': unknown terminal type"). Other shell-integration features keep defaults.
+shell-integration-features = ssh-terminfo,no-title
